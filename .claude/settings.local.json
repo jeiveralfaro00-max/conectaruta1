@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"configuracion.*admin\\|admin.*configuracion\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"perfil.*admin\\|admin.*perfil\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"detalle.*viaje\\|viaje.*detalle\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"detalle.*usuario\\|usuario.*detalle\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"mis.*viajes\\|viajes.*mis\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"mis.*reservas\\|reservas.*mis\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"historial.*viajes\\|viajes.*historial\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"historial.*viaje\\|viaje.*historial\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"viaje.*curso\\|curso.*viaje\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"crear.*viaje\\|viaje.*crear\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"ganancias\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"calificaciones\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"documentos\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"favoritos\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"gestion.*usuarios\\|usuarios.*gestion\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"gestion.*conductores\\|conductores.*gestion\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"gestion.*vehiculos\\|vehiculos.*gestion\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"gestion.*pagos\\|pagos.*gestion\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"verificacion\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"penalizaciones\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"logs\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"reportes\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"viajes\" {})",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"pagos.*vivo\\|vivo.*pagos\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"seguimiento.*viaje\\|viaje.*seguimiento\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"mapa.*interactivo\\|interactivo.*mapa\" {} ;)",
+      "Bash(find ./03_vistas -name \"*.php\" -exec grep -l \"gestionar.*reservas\\|reservas.*gestionar\" {} ;)",
+      "Bash(del \"C:\\xampp\\htdocs\\conectaruta\\03_vistas\\administrador\\pagos-en-vivo.php\")",
+      "Bash(php -l \"C:\\xampp\\htdocs\\conectaruta\\03_vistas\\administrador\\dashboard-monitoreo.php\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

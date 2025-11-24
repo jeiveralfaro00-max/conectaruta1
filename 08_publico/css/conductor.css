@@ -1,0 +1,271 @@
+/* ============================================
+   ESTILOS PARA PANEL CONDUCTOR
+   Guardar en: 08_publico/css/conductor.css
+   ============================================ */
+
+/* Tema naranja/amarillo para conductores */
+:root {
+    --color-primario-conductor: #ff9800;
+    --color-secundario-conductor: #f57c00;
+    --color-acento-conductor: #ffc107;
+    --color-oscuro-conductor: #e65100;
+}
+
+/* Botones para conductores */
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primario-conductor) 0%, var(--color-secundario-conductor) 100%);
+    border: none;
+    box-shadow: 0 4px 6px rgba(255, 152, 0, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-secundario-conductor) 0%, var(--color-oscuro-conductor) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255, 152, 0, 0.4);
+}
+
+/* Cards para conductores */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 152, 0, 0.3);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--color-primario-conductor) 0%, var(--color-secundario-conductor) 100%);
+    color: white;
+    border-radius: 15px 15px 0 0 !important;
+    border: none;
+    font-weight: 600;
+}
+
+/* Navbar conductor */
+.navbar {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Stats cards para conductores */
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid var(--color-primario-conductor);
+}
+
+.stat-card h3 {
+    color: var(--color-primario-conductor);
+}
+
+/* Badges conductor */
+.badge.bg-primary {
+    background: var(--color-primario-conductor) !important;
+}
+
+.badge.bg-warning {
+    background: var(--color-acento-conductor) !important;
+}
+
+/* ============================================
+   ESTILOS PARA PANEL PASAJERO
+   Guardar en: 08_publico/css/pasajero.css
+   ============================================ */
+
+/* Tema azul/morado para pasajeros */
+:root {
+    --color-primario-pasajero: #667eea;
+    --color-secundario-pasajero: #764ba2;
+    --color-acento-pasajero: #5a67d8;
+    --color-claro-pasajero: #818cf8;
+}
+
+/* Botones para pasajeros */
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primario-pasajero) 0%, var(--color-secundario-pasajero) 100%);
+    border: none;
+    box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-secundario-pasajero) 0%, #5a3c7d 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Cards para pasajeros */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--color-primario-pasajero) 0%, var(--color-secundario-pasajero) 100%);
+    color: white;
+    border-radius: 15px 15px 0 0 !important;
+    border: none;
+    font-weight: 600;
+}
+
+/* Navbar pasajero */
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Stats cards para pasajeros */
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid var(--color-primario-pasajero);
+}
+
+.stat-card h3 {
+    color: var(--color-primario-pasajero);
+}
+
+/* Badges pasajero */
+.badge.bg-primary {
+    background: var(--color-primario-pasajero) !important;
+}
+
+.badge.bg-info {
+    background: var(--color-acento-pasajero) !important;
+}
+
+/* ============================================
+   ESTILOS PARA PANEL ADMIN
+   Guardar en: 08_publico/css/admin.css
+   ============================================ */
+
+/* Tema rojo oscuro/negro para admin */
+:root {
+    --color-primario-admin: #dc3545;
+    --color-secundario-admin: #c82333;
+    --color-acento-admin: #28a745;
+    --color-oscuro-admin: #bd2130;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primario-admin) 0%, var(--color-secundario-admin) 100%);
+    border: none;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #343a40 0%, #23272b 100%);
+    color: white;
+}
+
+.navbar {
+    background: linear-gradient(135deg, #343a40 0%, #23272b 100%);
+}
+
+/* ============================================
+   ESTILOS COMUNES (para todos)
+   ============================================ */
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #f8f9fa;
+}
+
+/* Animaciones suaves */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Efectos hover en links */
+a {
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+/* Inputs modernos */
+.form-control {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+}
+
+.form-control:focus {
+    border-color: var(--color-primario-conductor, var(--color-primario-pasajero, #667eea));
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+
+/* Tiles del dashboard */
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid var(--color-primario-conductor);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 152, 0, 0.3);
+}
+
+.stat-card h3 {
+    color: var(--color-primario-conductor);
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+    color: #6c757d;
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+/* Iconos de los tiles */
+.stat-card i.fa-3x {
+    opacity: 0.15;
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+ .stat-card {
+            border-left: 4px solid;
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-card.primary { border-left-color: #0d6efd; }
+        .stat-card.success { border-left-color: #198754; }
+        .stat-card.warning { border-left-color: #ffc107; }
+        .stat-card.info { border-left-color: #1e2425ff; }
+        .stat-card.danger { border-left-color: #dc3545; }
+        .welcome-banner {
+            background: linear-gradient(135deg, #2f5a8cff 0%, #0e0e0fff 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 2rem;
+        }
+        .stars { color: #ffc107; }

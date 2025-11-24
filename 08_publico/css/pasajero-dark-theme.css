@@ -1,0 +1,914 @@
+/* ========================================
+   SISTEMA DE ESTILOS MODERNO - PASAJERO
+   ======================================== */
+
+/* Paleta de colores moderna y elegante */
+:root {
+    /* Colores principales - Negro, Blanco, Azul Oscuro */
+    --primary-black: #000000;
+    --primary-dark: #0a0e27;
+    --primary-blue: #1e3a8a;
+    --primary-light: #3b82f6;
+    --accent-blue: #60a5fa;
+
+    /* Colores de fondo - Minimalista elegante */
+    --bg-primary: #000000;
+    --bg-secondary: #0a0e27;
+    --bg-tertiary: #1e3a8a;
+    --bg-card: #0f172a;
+    --bg-glass: rgba(15, 23, 42, 0.9);
+    --bg-overlay: rgba(0, 0, 0, 0.95);
+
+    /* Colores de texto - Alto contraste */
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-inverse: #000000;
+
+    /* Colores de borde y sombras */
+    --border-color: #1e3a8a;
+    --border-light: rgba(59, 130, 246, 0.2);
+    --border-accent: rgba(96, 165, 250, 0.3);
+
+    /* Sombras profundas y elegantes */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.4);
+
+    /* Gradientes modernos */
+    --gradient-primary: linear-gradient(135deg, #0a0e27 0%, #1e3a8a 100%);
+    --gradient-accent: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    --gradient-success: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    --gradient-warning: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+    --gradient-danger: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    --gradient-info: linear-gradient(135deg, #0369a1 0%, #3b82f6 100%);
+
+    /* Efectos visuales */
+    --backdrop-blur: blur(16px);
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    /* Estados funcionales - Colores vivos para detalles */
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #3b82f6;
+}
+
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Contenedores principales */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.main-content {
+    min-height: calc(100vh - 80px);
+    position: relative;
+}
+
+/* ========================================
+   COMPONENTES REUTILIZABLES
+   ======================================== */
+
+/* Tarjetas modernas y elegantes */
+.modern-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.modern-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: 12px 12px 0 0;
+}
+
+.modern-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--accent-blue);
+}
+
+.modern-card-glass {
+    background: var(--bg-glass);
+    backdrop-filter: var(--backdrop-blur);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: var(--shadow-glow);
+}
+
+/* Tarjeta minimalista */
+.minimal-card {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-base);
+}
+
+.minimal-card:hover {
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-glow);
+}
+
+/* Botones modernos y elegantes */
+.btn-modern {
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 8px;
+    padding: 16px 32px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.8s;
+}
+
+.btn-modern:hover::before {
+    left: 100%;
+}
+
+.btn-modern:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+    background: var(--gradient-accent);
+}
+
+.btn-modern:active {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-minimal {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    padding: 14px 28px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-minimal:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-azul {
+    background: var(--primary-blue);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 8px;
+    padding: 16px 32px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-azul:hover {
+    background: var(--primary-light);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Formularios modernos y elegantes */
+.form-modern {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+}
+
+.form-control-modern {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    padding: 16px 20px;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+    width: 100%;
+}
+
+.form-control-modern:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    background: var(--bg-tertiary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    transform: translateY(-1px);
+}
+
+.form-label-modern {
+    color: var(--text-secondary);
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-minimal {
+    background: var(--bg-secondary);
+    border: none;
+    border-radius: 0;
+    padding: 20px;
+    box-shadow: none;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.form-control-minimal {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--border-color);
+    border-radius: 0;
+    padding: 12px 0;
+    color: var(--text-primary);
+    font-size: 16px;
+    transition: var(--transition-base);
+    width: 100%;
+}
+
+.form-control-minimal:focus {
+    outline: none;
+    border-bottom-color: var(--primary-light);
+    box-shadow: 0 4px 0 rgba(59, 130, 246, 0.1);
+}
+
+/* Headers y títulos modernos */
+.header-modern {
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    padding: 40px 32px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+.header-modern::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.title-modern {
+    color: var(--text-primary);
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.subtitle-modern {
+    color: var(--text-secondary);
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+}
+
+.header-minimal {
+    background: var(--bg-secondary);
+    border-bottom: 3px solid var(--primary-blue);
+    color: var(--text-primary);
+    padding: 32px;
+    margin-bottom: 32px;
+    position: relative;
+}
+
+.title-minimal {
+    color: var(--text-primary);
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subtitle-minimal {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-bottom: 24px;
+}
+
+/* Badges y estados modernos */
+.badge-modern {
+    background: var(--gradient-accent);
+    color: var(--text-primary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+}
+
+.badge-success {
+    background: var(--gradient-success);
+}
+
+.badge-warning {
+    background: var(--gradient-warning);
+}
+
+.badge-danger {
+    background: var(--gradient-danger);
+}
+
+.badge-info {
+    background: var(--gradient-info);
+}
+
+.badge-minimal {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-azul {
+    background: var(--primary-blue);
+    color: var(--text-primary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-md);
+}
+
+/* Iconos modernos */
+.icon-modern {
+    color: var(--primary-light);
+    font-size: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(59, 130, 246, 0.1);
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+}
+
+.icon-modern:hover {
+    background: rgba(59, 130, 246, 0.2);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+.icon-minimal {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    transition: var(--transition-base);
+}
+
+.icon-minimal:hover {
+    border-color: var(--primary-light);
+    transform: scale(1.05);
+}
+
+.icon-azul {
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--primary-blue);
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-md);
+}
+
+.icon-azul:hover {
+    background: var(--primary-light);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Navegación y menús modernos */
+.nav-modern {
+    background: var(--bg-overlay);
+    backdrop-filter: var(--backdrop-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-xl);
+}
+
+.nav-item-modern {
+    color: var(--text-primary);
+    padding: 16px 24px;
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 13px;
+}
+
+.nav-item-modern:hover {
+    background: var(--bg-tertiary);
+    transform: translateX(12px);
+    box-shadow: var(--shadow-md);
+}
+
+.nav-minimal {
+    background: var(--bg-secondary);
+    border: none;
+    border-radius: 0;
+    padding: 16px;
+    box-shadow: none;
+}
+
+.nav-item-minimal {
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 0;
+    transition: var(--transition-base);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    margin-bottom: 8px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-item-minimal:hover {
+    border-bottom-color: var(--primary-light);
+    background: var(--bg-tertiary);
+}
+
+/* Estadísticas y métricas modernas */
+.stat-modern {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+}
+
+.stat-number-modern {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-label-modern {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.stat-minimal {
+    background: var(--bg-secondary);
+    border: none;
+    border-bottom: 3px solid var(--primary-blue);
+    border-radius: 0;
+    padding: 24px;
+    text-align: center;
+    transition: var(--transition-base);
+    position: relative;
+}
+
+.stat-number-minimal {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.stat-label-minimal {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* ========================================
+   UTILIDADES VISUALES
+   ======================================== */
+
+/* Efectos de hover */
+.hover-lift {
+    transition: var(--transition-smooth);
+}
+
+.hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Efectos de brillo */
+.glow-effect {
+    position: relative;
+}
+
+.glow-effect::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.glow-effect:hover::after {
+    opacity: 1;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slideInRight {
+    animation: slideInRight 0.5s ease-out;
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .dark-card {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .title-dark {
+        font-size: 2rem;
+    }
+
+    .btn-dark {
+        padding: 12px 24px;
+        font-size: 14px;
+    }
+
+    .form-control-dark {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dark-card {
+        padding: 16px;
+    }
+
+    .title-dark {
+        font-size: 1.8rem;
+    }
+
+    .header-dark {
+        padding: 24px 20px;
+    }
+}
+
+/* ========================================
+   CORRECCIONES ESPECÍFICAS PARA VISTAS MODERNAS
+   ======================================== */
+
+/* Forzar visibilidad de texto en todas las vistas */
+body,
+html,
+.container,
+.main-content,
+.modern-card,
+.modern-card-glass,
+.minimal-card,
+.form-modern,
+.form-minimal,
+.header-modern,
+.header-minimal,
+.nav-modern,
+.nav-minimal,
+.stat-modern,
+.stat-minimal {
+    color: var(--text-primary) !important;
+}
+
+/* Forzar colores de texto específicos */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+}
+
+p, span, div, td, th, li, label {
+    color: var(--text-primary) !important;
+}
+
+a {
+    color: var(--primary-light) !important;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary-blue) !important;
+}
+
+/* Formularios */
+input, textarea, select, .form-control {
+    background: var(--bg-secondary) !important;
+    border: 2px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    border-radius: 6px !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary-light) !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Botones */
+button, .btn {
+    background: var(--gradient-primary) !important;
+    color: var(--text-primary) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+button:hover, .btn:hover {
+    background: var(--gradient-accent) !important;
+}
+
+/* Iconos */
+i, .fas, .far, .fab {
+    color: var(--primary-light) !important;
+}
+
+/* Badges */
+.badge, .badge-modern, .badge-minimal, .badge-azul, .badge-success, .badge-warning, .badge-danger, .badge-info {
+    color: var(--text-primary) !important;
+}
+
+/* Texto secundario y muted */
+.text-muted, .text-secondary {
+    color: var(--text-muted) !important;
+}
+
+/* Excepciones para texto sobre fondos oscuros */
+.text-white-on-dark,
+.reserva-header .ruta-visual h4,
+.reserva-header .ruta-visual i,
+.estado-badge {
+    color: #ffffff !important;
+}
+
+/* ========================================
+   EFECTOS ESPECIALES
+   ======================================== */
+
+/* Efecto de partículas flotantes */
+.floating-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    background: var(--primary-light);
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.1;
+    }
+    90% {
+        opacity: 0.1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Efecto de scan line */
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    animation: scan 3s infinite linear;
+}
+
+@keyframes scan {
+    0% {
+        top: 0;
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}

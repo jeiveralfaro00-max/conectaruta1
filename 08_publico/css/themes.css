@@ -1,0 +1,728 @@
+/* ========================================
+   SISTEMA DE TEMAS - CONECTARUTA
+   ======================================== */
+
+/* Variables de colores para tema claro */
+:root {
+    /* Colores principales - Negro puro con azul super oscuro para acentos */
+    --primary-color: #0a0a0a; /* Azul super oscuro casi negro */
+    --primary-dark: #000000;
+    --secondary-color: #0a0a0a;
+    --secondary-dark: #000000;
+
+    /* Colores de fondo - Blanco puro */
+    --bg-primary: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f8f8f8;
+    --bg-card: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.9);
+
+    /* Colores de texto - Negro puro */
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --text-muted: #666666;
+    --text-inverse: #ffffff;
+
+    /* Colores de borde */
+    --border-color: #e0e0e0;
+    --border-light: rgba(0, 0, 0, 0.1);
+    --border-dark: rgba(0, 0, 0, 0.2);
+
+    /* Sombra */
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.15);
+
+    /* Colores sólidos (sin gradientes) */
+    --gradient-primary: #0a0a0a; /* Azul super oscuro */
+    --gradient-secondary: #000000;
+    --gradient-success: #10b981;
+    --gradient-warning: #f59e0b;
+    --gradient-danger: #ef4444;
+    --gradient-info: #3b82f6;
+
+    /* Overlay y backdrop */
+    --overlay-bg: rgba(0, 0, 0, 0.5);
+    --backdrop-blur: blur(10px);
+    --backdrop-glass: rgba(255, 255, 255, 0.95);
+
+    /* Estados */
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #3b82f6;
+
+    /* Transiciones */
+    --transition-base: all 0.3s ease;
+    --transition-fast: all 0.2s ease;
+    --transition-slow: all 0.5s ease;
+}
+
+/* Variables de colores para tema oscuro */
+[data-theme="dark"] {
+    /* Colores principales - Negro puro con azul super oscuro para acentos */
+    --primary-color: #0a0a0a; /* Azul super oscuro casi negro */
+    --primary-dark: #000000;
+    --secondary-color: #000000;
+    --secondary-dark: #000000;
+
+    /* Colores de fondo - Negro puro */
+    --bg-primary: #000000;
+    --bg-secondary: #000000;
+    --bg-tertiary: #0a0a0a;
+    --bg-card: #0a0a0a;
+    --bg-glass: rgba(0, 0, 0, 0.8);
+
+    /* Colores de texto - Blanco puro */
+    --text-primary: #ffffff;
+    --text-secondary: #f0f0f0;
+    --text-muted: #b0b0b0;
+    --text-inverse: #000000;
+
+    /* Colores de borde */
+    --border-color: #1a1a1a;
+    --border-light: rgba(255, 255, 255, 0.1);
+    --border-dark: rgba(0, 0, 0, 0.5);
+
+    /* Sombra más oscuras */
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.6);
+
+    /* Colores sólidos oscuros (sin gradientes) */
+    --gradient-primary: #0a0a0a; /* Azul super oscuro */
+    --gradient-secondary: #000000;
+    --gradient-success: #10b981;
+    --gradient-warning: #f59e0b;
+    --gradient-danger: #ef4444;
+    --gradient-info: #3b82f6;
+
+    /* Overlay y backdrop oscuros */
+    --overlay-bg: rgba(0, 0, 0, 0.8);
+    --backdrop-blur: blur(10px);
+    --backdrop-glass: rgba(0, 0, 0, 0.9);
+
+    /* Estados oscuros */
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #3b82f6;
+}
+
+/* ========================================
+   UTILIDADES DE TEMA
+   ======================================== */
+
+/* Transiciones suaves al cambiar tema */
+* {
+    transition: background-color var(--transition-base),
+                color var(--transition-base),
+                border-color var(--transition-base),
+                box-shadow var(--transition-base);
+}
+
+/* Asegurar visibilidad del texto en ambos temas */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+}
+
+p, span, div, td, th, li, label, input, textarea, select {
+    color: var(--text-primary) !important;
+}
+
+/* Corregir enlaces y texto secundario */
+a:not(.btn):not(.nav-link) {
+    color: var(--primary-color) !important;
+}
+
+a:not(.btn):not(.nav-link):hover {
+    color: var(--primary-dark) !important;
+}
+
+/* Texto muted y secundario */
+.text-muted, .text-secondary {
+    color: var(--text-muted) !important;
+}
+
+/* Forzar texto blanco sobre fondos oscuros */
+[data-theme="dark"] .text-white,
+[data-theme="dark"] .text-light {
+    color: var(--text-primary) !important;
+}
+
+/* Forzar texto negro sobre fondos claros */
+[data-theme="light"] .text-dark,
+[data-theme="light"] .text-black {
+    color: var(--text-primary) !important;
+}
+
+/* REGLAS ESPECÍFICAS PARA TEMA CLARO - ASEGURAR TEXTO OSCURO */
+[data-theme="light"] .card,
+[data-theme="light"] .card-body,
+[data-theme="light"] .container,
+[data-theme="light"] .main-content,
+[data-theme="light"] .content {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5,
+[data-theme="light"] h6 {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="light"] p,
+[data-theme="light"] span:not(.icon),
+[data-theme="light"] div:not(.icon),
+[data-theme="light"] td,
+[data-theme="light"] th,
+[data-theme="light"] li {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .form-control,
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* REGLAS ESPECÍFICAS PARA TEMA OSCURO - ASEGURAR TEXTO BLANCO */
+[data-theme="dark"] .card,
+[data-theme="dark"] .card-body,
+[data-theme="dark"] .container,
+[data-theme="dark"] .main-content,
+[data-theme="dark"] .content {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] span:not(.icon),
+[data-theme="dark"] div:not(.icon),
+[data-theme="dark"] td,
+[data-theme="dark"] th,
+[data-theme="dark"] li {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* REGLAS ADICIONALES PARA ICONOS Y ELEMENTOS ESPECÍFICOS */
+[data-theme="light"] i,
+[data-theme="light"] .fas,
+[data-theme="light"] .far,
+[data-theme="light"] .fab {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] i,
+[data-theme="dark"] .fas,
+[data-theme="dark"] .far,
+[data-theme="dark"] .fab {
+    color: #ffffff !important;
+}
+
+/* ELIMINAR REGLA CONFLICTIVA - Permitir que las variables CSS controlen el color */
+
+/* FORZAR NAVBAR TEXTO BLANCO SIEMPRE */
+.navbar-brand,
+.nav-link,
+.dropdown-item,
+.user-dropdown .dropdown-toggle {
+    color: #ffffff !important;
+}
+
+/* FORMULARIOS - Usar variables de tema */
+input,
+textarea,
+select,
+.form-control,
+.form-text,
+.form-label {
+    color: var(--text-primary) !important;
+}
+
+/* BOTONES Y ELEMENTOS - Usar variables de tema */
+.btn,
+button,
+.card,
+.card-body,
+.container,
+.main-content,
+.content,
+.section,
+.text,
+.title,
+.subtitle,
+.description,
+.info,
+.detail,
+.label,
+.form-group,
+.form-control,
+input,
+textarea,
+select,
+option {
+    color: var(--text-primary) !important;
+}
+
+/* MAPA - Usar variables de tema para texto visible */
+#mapa-interactivo *,
+#mapa *,
+.mapa-container *,
+.map-wrapper *,
+.leaflet-container *,
+.leaflet-popup *,
+.popup-content *,
+.info-window *,
+.driver-card *,
+.conductor-info *,
+.viaje-info * {
+    color: var(--text-primary) !important;
+}
+
+/* ELIMINAR REGLA CONFLICTIVA - Usar variables de tema en su lugar */
+
+/* VISTA DE MAPA INTERACTIVO - Usar variables de tema */
+.mapa-interactive-view *,
+.map-search-view *,
+.map-filter-view *,
+.map-results-view * {
+    color: var(--text-primary) !important;
+}
+
+/* VISTA DE BUSCAR VIAJES MAPA - Usar variables de tema */
+.buscar-viajes-mapa-view *,
+.search-results-view *,
+.filter-panel-view *,
+.driver-list-view * {
+    color: var(--text-primary) !important;
+}
+
+/* VISTA DE MIS RESERVAS - Usar variables de tema */
+.mis-reservas-view *,
+.reservation-list-view *,
+.reservation-detail-view *,
+.booking-history-view * {
+    color: var(--text-primary) !important;
+}
+
+/* ELEMENTOS DE MIS RESERVAS - Usar variables de tema */
+.mis-reservas-view .card,
+.mis-reservas-view .card-body,
+.mis-reservas-view .container,
+.mis-reservas-view .main-content,
+.mis-reservas-view .content,
+.mis-reservas-view .section,
+.mis-reservas-view .text,
+.mis-reservas-view .title,
+.mis-reservas-view .subtitle,
+.mis-reservas-view .description,
+.mis-reservas-view .info,
+.mis-reservas-view .detail,
+.mis-reservas-view .label,
+.mis-reservas-view .form-group,
+.mis-reservas-view .form-control,
+.mis-reservas-view h1,
+.mis-reservas-view h2,
+.mis-reservas-view h3,
+.mis-reservas-view h4,
+.mis-reservas-view h5,
+.mis-reservas-view h6,
+.mis-reservas-view li,
+.mis-reservas-view td,
+.mis-reservas-view th,
+.mis-reservas-view .badge,
+.mis-reservas-view .btn,
+.mis-reservas-view button,
+.mis-reservas-view input,
+.mis-reservas-view textarea,
+.mis-reservas-view select,
+.mis-reservas-view option {
+    color: var(--text-primary) !important;
+}
+
+/* TÍTULOS Y TEXTO ESPECIAL EN RESERVAS - Usar variables de tema */
+.mis-reservas-view .card-title,
+.mis-reservas-view .reservation-status,
+.mis-reservas-view .route-info,
+.mis-reservas-view .conductor-info,
+.mis-reservas-view .viaje-info,
+.mis-reservas-view .price-info,
+.mis-reservas-view .date-info,
+.mis-reservas-view .time-info {
+    color: var(--text-primary) !important;
+}
+
+/* ENLACES EN RESERVAS - Usar variables de tema */
+.mis-reservas-view a {
+    color: var(--primary-color) !important;
+}
+
+/* ICONOS EN RESERVAS - Usar variables de tema */
+.mis-reservas-view i,
+.mis-reservas-view .fas,
+.mis-reservas-view .far,
+.mis-reservas-view .fab {
+    color: var(--primary-color) !important;
+}
+
+/* FORZAR TEXTO BLANCO EN NAVBARS ESPECÍFICOS */
+.navbar-custom *,
+.navbar *,
+.navbar-brand *,
+.nav-link *,
+.dropdown-menu *,
+.dropdown-item *,
+.user-dropdown * {
+    color: #ffffff !important;
+}
+
+/* EXCEPCIÓN: Permitir texto negro en inputs */
+input::placeholder,
+textarea::placeholder {
+    color: #666666 !important;
+}
+
+/* Forzar colores en botones y elementos interactivos */
+[data-theme="light"] .btn,
+[data-theme="light"] button {
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .btn,
+[data-theme="dark"] button {
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Forzar visibilidad en elementos de formulario */
+[data-theme="light"] .form-label,
+[data-theme="light"] .form-text,
+[data-theme="light"] .help-block {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .form-label,
+[data-theme="dark"] .form-text,
+[data-theme="dark"] .help-block {
+    color: var(--text-primary) !important;
+}
+
+/* Scrollbar personalizado para tema oscuro */
+[data-theme="dark"] ::-webkit-scrollbar {
+    width: 8px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* ========================================
+   COMPONENTES REUTILIZABLES
+   ======================================== */
+
+/* Botón toggle de tema */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    background: var(--bg-card);
+    backdrop-filter: var(--backdrop-blur);
+    border: 1px solid var(--border-light);
+    border-radius: 50px;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition-base);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-xl);
+}
+
+.theme-toggle .theme-icon {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    transition: var(--transition-base);
+}
+
+.theme-toggle .theme-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Tarjetas con tema */
+.theme-card {
+    background: var(--bg-card);
+    backdrop-filter: var(--backdrop-blur);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-base);
+}
+
+.theme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Headers con tema */
+.theme-header {
+    background: var(--gradient-primary);
+    color: var(--text-inverse);
+    padding: 1.5rem;
+    border-radius: 20px 20px 0 0;
+}
+
+/* Secciones hero con tema */
+.theme-hero {
+    background: var(--backdrop-glass);
+    padding: 3rem 0;
+    box-shadow: var(--shadow-md);
+    border-radius: 0 0 30px 30px;
+    margin-bottom: 2rem;
+}
+
+/* Badges de estado con tema */
+.theme-badge {
+    background: var(--gradient-primary);
+    color: var(--text-inverse);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    backdrop-filter: var(--backdrop-blur);
+}
+
+.theme-badge.success {
+    background: var(--gradient-success);
+}
+
+.theme-badge.warning {
+    background: var(--gradient-warning);
+}
+
+.theme-badge.danger {
+    background: var(--gradient-danger);
+}
+
+.theme-badge.info {
+    background: var(--gradient-info);
+}
+
+/* Botones con tema */
+.theme-btn {
+    background: var(--gradient-primary);
+    color: var(--text-inverse);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-md);
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.theme-btn:disabled {
+    background: var(--gradient-secondary);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Formularios con tema */
+.theme-form-control {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: var(--transition-base);
+}
+
+.theme-form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem var(--primary-color);
+}
+
+/* Texto con tema */
+.theme-text-primary {
+    color: var(--text-primary);
+}
+
+.theme-text-secondary {
+    color: var(--text-secondary);
+}
+
+.theme-text-muted {
+    color: var(--text-muted);
+}
+
+/* Fondo con tema */
+.theme-bg-primary {
+    background: var(--bg-primary);
+}
+
+.theme-bg-secondary {
+    background: var(--bg-secondary);
+}
+
+.theme-bg-tertiary {
+    background: var(--bg-tertiary);
+}
+
+/* ========================================
+   ANIMACIONES ESPECÍFICAS
+   ======================================== */
+
+/* Animación suave al cambiar tema */
+@keyframes themeTransition {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.theme-transitioning {
+    animation: themeTransition 0.5s ease-in-out;
+}
+
+/* Animación para el botón toggle */
+@keyframes toggleFlip {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(180deg); }
+}
+
+.theme-toggle.flipping .theme-icon {
+    animation: toggleFlip 0.6s ease-in-out;
+}
+
+/* ========================================
+   CORRECCIÓN ESPECÍFICA PARA VISTAS DE PASAJERO
+   ======================================== */
+
+/* Asegurar texto visible en Buscar Viajes Mapa */
+.page-title,
+.page-title i,
+.header-content h1,
+.header-content .btn-header,
+.form-section h5,
+.form-group label,
+.form-control,
+.route-display strong,
+.route-display small,
+.fare-amount,
+.fare-label,
+.drivers-section h5,
+.driver-name,
+.driver-vehicle,
+.driver-rating,
+.driver-distance,
+.driver-fare,
+.btn-search,
+.btn-request {
+    color: var(--text-primary) !important;
+}
+
+/* Asegurar texto visible en Mapa Interactivo */
+.panel-section h5,
+.panel-section h5 i,
+.gps-status h6,
+.coordinates,
+.accuracy,
+.location-info,
+.location-info span,
+.btn-action,
+.btn-action i {
+    color: var(--text-primary) !important;
+}
+
+/* Asegurar texto visible en Mis Reservas */
+.hero-title,
+.hero-title i,
+.hero-subtitle,
+.stat-number,
+.stat-label,
+.reserva-header h4,
+.codigo-reserva,
+.conductor-details h6,
+.conductor-details small,
+.detail-item,
+.detail-item i,
+.precio-amount,
+.countdown-timer,
+.estado-badge,
+.btn-action {
+    color: var(--text-primary) !important;
+}
+
+/* Forzar colores específicos para elementos con fondos degradados */
+.reserva-header .ruta-visual h4,
+.reserva-header .ruta-visual i {
+    color: #ffffff !important;
+}
+
+.estado-badge.pendiente,
+.estado-badge.confirmada,
+.estado-badge.completado {
+    color: #ffffff !important;
+}
+
+/* Asegurar visibilidad de iconos en todas las vistas */
+.fas, .far, .fab {
+    color: var(--primary-color) !important;
+}
+
+/* Excepciones para iconos que deben ser blancos */
+.btn-header i,
+.btn-action i,
+.reserva-header .ruta-visual i,
+.panel-section h5 i {
+    color: inherit !important;
+}

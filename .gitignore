@@ -1,0 +1,42 @@
+  # Archivos de configuración sensible (nunca subir)
+  
+
+  # Logs y archivos temporales
+  *.log
+  *.tmp
+  *.cache
+  *.swp
+  .DS_Store
+  Thumbs.db
+
+  # Dependencias de desarrollo
+  /vendor/
+  node_modules/
+  composer.lock
+
+  # Archivos de compilación y build
+  /build/
+  /dist/
+  *.map
+  *.js
+  *.css.map
+
+  # Archivos del IDE y editores
+  .vscode/
+  .idea/
+  *.sublime-project
+
+  # Archivos específicos del proyecto
+  /backup/
+  *.sql
+  *.bak
+
+  # Archivos del sistema operativo
+  .DS_Store
+  Thumbs.db
+  desktop.ini
+
+  # Archivos de Cloud Run (si aplica)
+  .cloudignore
+
+  .claude/

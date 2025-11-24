@@ -1,0 +1,56 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentación
+README.md
+*.md
+
+# Logs
+*.log
+09_registros/*.log
+
+# Dependencias
+node_modules
+vendor
+
+# Environment
+.env.local
+
+# IDEs
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backups
+*.bak
+*.backup
+*.sql
+
+# Temporal
+tmp/
+temp/
+cache/
+
+# Claude
+.claude/
+
+.git
+
+*.log
+.DS_Store
+Thumbs.db
+__MACOSX
+._.DS_Store
+._*
+*.bak
+*.tmp
+~*

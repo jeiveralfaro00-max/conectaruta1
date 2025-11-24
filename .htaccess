@@ -1,0 +1,72 @@
+# .htaccess para ConectaRuta
+
+
+# Activar módulo de reescritura
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Detectar si estamos en Cloud Run o XAMPP automáticamente
+    # Cloud Run: no tiene /conectaruta en la URL
+    # XAMPP: sí tiene /conectaruta en la URL
+    RewriteCond %{REQUEST_URI} ^/conectaruta/ [NC]
+    RewriteRule ^conectaruta/(.*)$ $1 [L]
+
+    # Permitir acceso directo a archivos que existen físicamente
+    # APIs, CSS, JS, imágenes, etc.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Permitir acceso directo a carpeta 04_api
+    RewriteRule ^04_api/ - [L]
+
+    # Endpoints de autenticación directos (evitan pasar por el front controller)
+    RewriteRule ^login-google$ 04_api/autenticacion/login-google.php [L]
+    RewriteRule ^callback-google$ 04_api/autenticacion/callback-google.php [L]
+    RewriteRule ^procesar-registro$ 04_api/autenticacion/procesar-registro.php [L]
+
+    # Permitir acceso directo a endpoints específicos
+    RewriteRule ^procesar-registro-v2$ 04_api/autenticacion/procesar-registro-v2.php [L]
+    RewriteRule ^procesar-registro-final$ 04_api/autenticacion/procesar-registro-final.php [L]
+
+    # Permitir acceso directo a carpeta 08_publico
+    RewriteRule ^08_publico/ - [L]
+
+    # Redirigir todo lo demás a index.php
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Configuración de seguridad
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Proteger carpetas sensibles
+<IfModule mod_alias.c>
+    RedirectMatch 403 /\.git
+    RedirectMatch 403 /\.env
+</IfModule>
+
+# Configuración de tipos MIME
+<IfModule mod_mime.c>
+    AddType application/javascript .js
+    AddType text/css .css
+    AddType image/svg+xml .svg
+</IfModule>
+
+# Habilitar caché para archivos estáticos
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Comprimir archivos para mejor rendimiento
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript
+</IfModule>
